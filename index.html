@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZEZER-1 AI Chat</title>
+    <style>
+        body, html { margin: 0; padding: 0; height: 100%; width: 100%; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: #0b0f19; color: #ffffff; display: flex; flex-direction: column; }
+        .header { background: #111827; padding: 15px; border-bottom: 1px solid #1f2937; text-align: center; color: #38bdf8; font-size: 20px; font-weight: bold; }
+        .chat-box { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; }
+        .message { max-width: 75%; padding: 12px 16px; border-radius: 12px; font-size: 15px; line-height: 1.5; word-wrap: break-word; }
+        .user { background: #2563eb; align-self: flex-end; color: white; border-bottom-right-radius: 2px; }
+        .ai { background: #1f2937; align-self: flex-start; color: #e5e7eb; border-bottom-left-radius: 2px; border: 1px solid #374151; }
+        .input-area { background: #111827; padding: 15px; border-top: 1px solid #1f2937; display: flex; gap: 10px; }
+        input { flex: 1; padding: 12px; background: #1f2937; border: 1px solid #374151; border-radius: 8px; color: white; font-size: 15px; outline: none; }
+        input:focus { border-color: #2563eb; }
+        button { background: #2563eb; color: white; border: none; padding: 12px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 15px; }
+        button:hover { background: #1d4ed8; }
+    </style>
+</head>
+<body>
+
+    <div class="header">🤖 ZEZER-1 AI HUB</div>
+    
+    <div class="chat-box" id="chatBox">
+        <div class="message ai">Welcome to my standalone site! I am ZEZER-1 AI. Type a message below to start chatting!</div>
+    </div>
+
+    <div class="input-area">
+        <input type="text" id="userInput" placeholder="Type your message here..." onkeydown="if(event.key === 'Enter') sendMessage()">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+
+    <script>
+        function sendMessage() {
+            const input = document.getElementById('userInput');
+            const chatBox = document.getElementById('chatBox');
+            const text = input.value.trim();
+            if (!text) return;
+
+            // Display user text
+            const userDiv = document.createElement('div');
+            userDiv.className = 'message user';
+            userDiv.textContent = text;
+            chatBox.appendChild(userDiv);
+            input.value = '';
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            // Generate localized responsive AI script logic
+            const aiDiv = document.createElement('div');
+            aiDiv.className = 'message ai';
+            const lowerText = text.toLowerCase();
+            
+            if (lowerText.includes('hi') || lowerText.includes('hello')) {
+                aiDiv.textContent = "Hello! Welcome to my custom web home. How can I help you today?";
+            } else if (lowerText.includes('name')) {
+                aiDiv.textContent = "I am ZEZER-1 AI, running completely standalone on this custom website layout!";
+            } else if (lowerText.includes('specs') || lowerText.includes('pc')) {
+                aiDiv.textContent = "This website layout runs entirely inside your browser. It uses 0% of your GTX 750 Ti or system RAM processing power!";
+            } else {
+                aiDiv.textContent = "Got your text! This website is running 100% locally with instant browser feedback answers.";
+            }
+
+            setTimeout(() => {
+                chatBox.appendChild(aiDiv);
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }, 300);
+        }
+    </script>
+
+</body>
+</html>
